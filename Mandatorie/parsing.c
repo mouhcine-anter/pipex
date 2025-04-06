@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:10:24 by manter            #+#    #+#             */
-/*   Updated: 2025/04/06 16:07:00 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/06 23:22:07 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ void ft_init(char **av, char **env, t_pipex *pipex)
 	char **path;
 
 	path = ft_split(ft_find_path(env), ':');
-	
+	if(!path)
+		write(2,"something went wrong with your env\n",35);
 	
 }
 
