@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:03:10 by manter            #+#    #+#             */
-/*   Updated: 2025/04/06 15:47:33 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/07 10:47:59 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,6 @@ int main(int ac, char **av, char **env)
 	t_pipex pipex;
 	
 	parsing_and_init(ac, av, env, &pipex);
-	
+	ft_pipex(pipex);
 	return(0);
 }
