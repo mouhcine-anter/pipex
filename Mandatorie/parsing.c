@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:10:24 by manter            #+#    #+#             */
-/*   Updated: 2025/04/07 13:35:23 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/08 10:29:32 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char *ft_find_path(char **env)
 	i = 0;
 	while(env[i])
 	{
-		if(ft_strnstr(env[i], "PATH="))
+		if(ft_strstr(env[i], "PATH="))
 		{
 			path = ft_strchr(env[i], '/');
 			if(path)
@@ -27,6 +27,7 @@ char *ft_find_path(char **env)
 		}
 		i++;
 	}
+	return (NULL);
 }
 
 void ft_init(char **av, char **env, t_pipex *pipex)
@@ -39,10 +40,10 @@ void ft_init(char **av, char **env, t_pipex *pipex)
 	path = ft_split(ft_find_path(env), ':');
 	if(!path)
 		(write(2,"something went wrong with your env\n",35), exit(1));
-	path = ft_split(av[2], ' ');
-	if(!cmd2)
+	cmd1 = ft_split(av[2], ' ');
+	if(!cmd1)
 		(write(2,"something went wrong with your cmd\n",35), exit(1));
-	path = ft_split(av[3], ' ');
+	cmd2 = ft_split(av[3], ' ');
 	if(!cmd2)
 		(write(2,"something went wrong with your cmd\n",35), exit(1));
 	pipex->env_vars = env;

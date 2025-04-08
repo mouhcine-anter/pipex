@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 15:14:21 by manter            #+#    #+#             */
-/*   Updated: 2025/04/07 19:10:51 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/08 10:33:06 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void ft_execute_pipex_in(int *fd, t_pipex pipex)
 	free(clean_path);
 	ft_free(pipex, 1, fd);
 }
-ft_execute_pipex_out(int *fd, t_pipex pipex)
+void ft_execute_pipex_out(int *fd, t_pipex pipex)
 {
 	int out_fd;
 	char *clean_path;

@@ -10,12 +10,12 @@ FLAGES =  -Wall -Wextra -Werror
 RM = rm -f
 NAME = pipex
 
-all : $(NAME)`
+all : $(NAME)
 
 %.o : %.c
 	$(CC) $(FLAGES) -c $< -o $@
 
-MANDATORY_OBJS = $(MANDATORY_SRC: .c=.o)
+MANDATORY_OBJS = $(MANDATORY_SRC:.c=.o)
 
 $(NAME) : $(MANDATORY_OBJS)
 		$(CC) $(FLAGES) $(MANDATORY_OBJS) -o $(NAME)
