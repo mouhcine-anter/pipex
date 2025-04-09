@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 15:50:29 by manter            #+#    #+#             */
-/*   Updated: 2025/04/07 13:19:17 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/09 22:56:02 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ char	*ft_strdup(const char *s1)
 	ptr[str_len] = '\0';
 	return (ptr);
 }
+
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;

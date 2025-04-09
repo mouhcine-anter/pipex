@@ -2,6 +2,7 @@
 	"files.associations": {
 		"pipex.h": "c",
 		"stdio.h": "c",
-		"locale": "c"
+		"locale": "c",
+		"unistd.h": "c"
 	}
 }
