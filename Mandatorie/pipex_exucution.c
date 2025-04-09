@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 15:14:21 by manter            #+#    #+#             */
-/*   Updated: 2025/04/08 10:33:06 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/09 00:13:42 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void ft_execute_pipex_in(int *fd, t_pipex pipex)
 {
 	int in_fd;
 	char *clean_path;
-
+	
 	close(fd[0]);
 	in_fd  = open(pipex.input_file, O_RDONLY);
 	if(in_fd == -1)
@@ -30,25 +30,29 @@ void ft_execute_pipex_in(int *fd, t_pipex pipex)
 	execve(clean_path, pipex.first_cmd, pipex.env_vars);
 	perror("Exec failed for");
 	free(clean_path);
-	ft_free(pipex, 1, fd);
+	ft_free(pipex, -1, fd);
 }
+
 void ft_execute_pipex_out(int *fd, t_pipex pipex)
 {
 	int out_fd;
 	char *clean_path;
-	
-	close(fd[1]);
+
+	 close(fd[1]);
 	out_fd = open(pipex.output_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if(out_fd == -1)
 		(perror("Error opening input file"), ft_free(pipex, 2, fd));
 	clean_path = ft_path_check(pipex.second_cmd[0], pipex.env_path);
 	if(!clean_path)
 		(perror("Error opening in path treatement"), close(out_fd),ft_free(pipex, 2, fd));
-	if (dup2(out_fd, STDOUT_FILENO) == -1)
+	if (dup2(fd[0], STDIN_FILENO) == -1)
 		(perror("Error redirecting input/output"), close(out_fd), free(clean_path),ft_free(pipex, 2, fd));
 	close(fd[0]);
-	execve(clean_path, pipex.first_cmd, pipex.env_vars);
+	if (dup2(out_fd, STDOUT_FILENO) == -1)
+		(perror("Error redirecting input/output"), close(out_fd),close(fd[0]), free(clean_path),ft_free(pipex, 2, fd));
+	close(out_fd);
+	execve(clean_path, pipex.second_cmd, pipex.env_vars);
 	perror("Exec failed for");
 	free(clean_path);
-	ft_free(pipex, 2, fd);
+	ft_free(pipex, -1, fd);
 }

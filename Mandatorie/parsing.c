@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:10:24 by manter            #+#    #+#             */
-/*   Updated: 2025/04/08 10:29:32 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/08 21:52:19 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,4 @@ void parsing_and_init(int ac, char **av, char **env, t_pipex *pipex)
 	if(!env)
 		(write(2,"no env found\n",12), exit(1));
 	ft_init(av, env, pipex);
-
 }

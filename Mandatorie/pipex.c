@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 10:20:58 by manter            #+#    #+#             */
-/*   Updated: 2025/04/07 19:00:36 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/09 00:10:28 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,15 +61,18 @@ void ft_pipex(t_pipex pipex)
 	flage = pipe(fd);
 	if(flage == -1)
 		(perror("Pipe failed"), ft_free(pipex, flage, fd));
-	f_id = frok();
+	f_id = fork();
 	if(f_id == -1)
 		(perror("fork failed"), ft_free(pipex, 0, fd));
 	if(f_id == 0)
 		ft_execute_pipex_in(fd, pipex);
-	s_id = frok();
-	if(f_id == -1)
-		(perror("fork failed"), ft_free(pipex, 0, fd));
+	s_id = fork();
+	if(s_id == -1)
+		(perror("fork failed"), waitpid(f_id, NULL, 0), ft_free(pipex, 0, fd));
 	if(s_id == 0)
 		ft_execute_pipex_out(fd, pipex);
-	
+	waitpid(f_id, NULL, 0);
+	exit(1);
+	waitpid(s_id, NULL, 0);
+	ft_free(pipex, 0, fd); 
 }
