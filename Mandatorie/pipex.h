@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:09:34 by manter            #+#    #+#             */
-/*   Updated: 2025/04/08 20:06:19 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/09 22:40:47 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,14 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <stdio.h>
+// #define malloc(x) NULL;
 
 typedef struct s_pipex
 {
 	char			**env_path;
 	char			**env_vars;
-	char			**cmd_args;
 	char			**first_cmd;
 	char			**second_cmd;
-	int				cmd_arg_count;
 	const char		*input_file;
 	const char		*output_file;
 }	t_pipex;

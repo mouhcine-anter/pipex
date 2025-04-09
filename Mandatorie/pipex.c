@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 10:20:58 by manter            #+#    #+#             */
-/*   Updated: 2025/04/09 00:10:28 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/09 21:46:12 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ void ft_free(t_pipex pipex ,int flage1 , int fd[2])
 	pipex.env_path = NULL;
 	ft_free_array(pipex.first_cmd);
 	pipex.first_cmd = NULL;
-
 	ft_free_array(pipex.second_cmd);
 	pipex.second_cmd = NULL;
 	if (flage1 == 0)
@@ -47,7 +46,7 @@ void ft_free(t_pipex pipex ,int flage1 , int fd[2])
 		close(fd[1]);
 	else if(flage1 == 2)
 		close(fd[0]);
-	exit(1);
+	exit(0);
 }
 
 void ft_pipex(t_pipex pipex)
@@ -71,8 +70,8 @@ void ft_pipex(t_pipex pipex)
 		(perror("fork failed"), waitpid(f_id, NULL, 0), ft_free(pipex, 0, fd));
 	if(s_id == 0)
 		ft_execute_pipex_out(fd, pipex);
+	(close(fd[0]), close(fd[1]));
 	waitpid(f_id, NULL, 0);
-	exit(1);
 	waitpid(s_id, NULL, 0);
-	ft_free(pipex, 0, fd); 
+	ft_free(pipex, -1, fd);
 }
