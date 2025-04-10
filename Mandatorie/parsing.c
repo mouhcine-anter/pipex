@@ -6,13 +6,13 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:10:24 by manter            #+#    #+#             */
-/*   Updated: 2025/04/10 10:20:10 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/10 10:44:01 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 
-int	ft_chek(char *str)
+static int	ft_chek(char *str)
 {
 	int	len;
 
@@ -26,7 +26,7 @@ int	ft_chek(char *str)
 	return (0);
 }
 
-char	*ft_find_path(char **env)
+static char	*ft_find_path(char **env)
 {
 	int		i;
 	char	*path;
@@ -45,7 +45,7 @@ char	*ft_find_path(char **env)
 	return (NULL);
 }
 
-void	ft_init(char **av, char **env, t_pipex *pipex)
+static void	ft_init(char **av, char **env, t_pipex *pipex)
 {
 	char	**path;
 	char	**cmd1;
