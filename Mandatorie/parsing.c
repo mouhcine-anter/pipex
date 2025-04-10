@@ -6,11 +6,25 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:10:24 by manter            #+#    #+#             */
-/*   Updated: 2025/04/09 23:01:14 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/10 10:20:10 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
+
+int	ft_chek(char *str)
+{
+	int	len;
+
+	if (!str)
+		return (1);
+	len = ft_strlen(str);
+	if (((str[0] >= 9 && str[0] <= 13) || str[0] == ' ') \
+	|| ((str[len - 1] >= 9 && str[len - 1] <= 13) \
+	|| str[len - 1] == ' '))
+		return (1);
+	return (0);
+}
 
 char	*ft_find_path(char **env)
 {
@@ -37,15 +51,21 @@ void	ft_init(char **av, char **env, t_pipex *pipex)
 	char	**cmd1;
 	char	**cmd2;
 
+	if (ft_chek(av[2]))
+		(write(2, "command not found\n", 18));
+	if (ft_chek(av[3]))
+		(write(2, "command not found\n", 18), exit(1));
 	path = ft_split(ft_find_path(env), ':');
 	if (!path)
 		(write(2, "something went wrong with your env\n", 35), exit(1));
 	cmd1 = ft_split(av[2], ' ');
 	if (!cmd1)
-		(write(2, "something went wrong with your cmd\n", 35), exit(1));
+		(write(2, "something went wrong with your cmd\n", 35), \
+		ft_free_array(path), exit(1));
 	cmd2 = ft_split(av[3], ' ');
 	if (!cmd2)
-		(write(2, "something went wrong with your cmd\n", 35), exit(1));
+		(write(2, "something went wrong with your cmd\n", 35), \
+		ft_free_array(cmd1), ft_free_array(path), exit(1));
 	pipex->env_vars = env;
 	pipex->env_path = path;
 	pipex->first_cmd = cmd1;

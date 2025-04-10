@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/05 18:09:34 by manter            #+#    #+#             */
-/*   Updated: 2025/04/09 23:49:00 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/10 10:22:09 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <stdio.h>
-// #define malloc(x) NULL;
 
 typedef struct s_pipex
 {
@@ -42,5 +41,6 @@ void	ft_execute_pipex_out(int *fd, t_pipex pipex);
 void	ft_execute_pipex_in(int *fd, t_pipex pipex);
 void	ft_pipex(t_pipex pipex);
 void	ft_free(t_pipex pipex, int flag, int fd[2]);
+void	ft_free_array(char **data);
 
 #endif
