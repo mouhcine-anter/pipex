@@ -6,7 +6,7 @@
 /*   By: manter <manter@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 15:14:21 by manter            #+#    #+#             */
-/*   Updated: 2025/04/10 00:11:40 by manter           ###   ########.fr       */
+/*   Updated: 2025/04/10 09:10:29 by manter           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ft_execute_pipex_in(int *fd, t_pipex pipex)
 	in_fd = open(pipex.input_file, O_RDONLY);
 	if (in_fd == -1)
 		(perror("Error opening input file"), ft_free(pipex, 1, fd));
-	if(!pipex.first_cmd[0])
+	if (!pipex.first_cmd[0])
 		(perror("Error in the command"), ft_free(pipex, 1, fd), close(in_fd));
 	clean_path = ft_path_check(pipex.first_cmd[0], pipex.env_path);
 	if (!clean_path)
@@ -46,7 +46,7 @@ void	ft_execute_pipex_out(int *fd, t_pipex pipex)
 	out_fd = open(pipex.output_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (out_fd == -1)
 		(perror("Error opening input file"), ft_free(pipex, 2, fd));
-	if(!pipex.second_cmd[0])
+	if (!pipex.second_cmd[0])
 		(perror("Error in the command"), ft_free(pipex, 1, fd), close(out_fd));
 	clean_path = ft_path_check(pipex.second_cmd[0], pipex.env_path);
 	if (!clean_path)
